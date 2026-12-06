@@ -60,13 +60,15 @@
 
   /* AUDIT ACCORDION */
   .audit-details { border-bottom: 1px solid var(--tan); }
-  .audit-summary { display: flex; justify-content: space-between; align-items: center; padding: 28px 48px; cursor: pointer; list-style: none; user-select: none; background: var(--cream); transition: background 0.2s; }
+  .audit-summary { display: flex; justify-content: center; align-items: center; padding: 48px; cursor: pointer; list-style: none; user-select: none; background: var(--cream); transition: background 0.2s; position: relative; }
   .audit-summary::-webkit-details-marker { display: none; }
   .audit-summary::marker { display: none; }
   .audit-summary:hover { background: rgba(217,207,196,0.35); }
-  .audit-summary-text { font-family: var(--sans); font-size: 11px; font-weight: 400; letter-spacing: 1.8px; text-transform: uppercase; color: var(--midtone); }
-  .audit-chevron { width: 8px; height: 8px; border-right: 1.5px solid var(--midtone); border-bottom: 1.5px solid var(--midtone); transform: rotate(45deg); transition: transform 0.3s ease; flex-shrink: 0; margin-top: -3px; }
-  details[open] .audit-chevron { transform: rotate(-135deg); margin-top: 3px; }
+  .audit-summary-content { text-align: center; }
+  .audit-summary-line1 { display: block; font-family: var(--sans); font-size: 22px; font-weight: 500; letter-spacing: 1.4px; text-transform: uppercase; color: var(--charcoal); margin-bottom: 10px; }
+  .audit-summary-line2 { display: block; font-family: var(--sans); font-size: 11px; font-weight: 400; letter-spacing: 1.8px; text-transform: uppercase; color: var(--midtone); }
+  .audit-chevron { width: 8px; height: 8px; border-right: 1.5px solid var(--midtone); border-bottom: 1.5px solid var(--midtone); transform: rotate(45deg); transition: transform 0.3s ease; flex-shrink: 0; position: absolute; right: 48px; top: 50%; margin-top: -4px; }
+  details[open] .audit-chevron { transform: rotate(-135deg); }
 
   /* TIERS */
   .tiers-section { background: var(--charcoal); color: var(--ivory); }
@@ -213,7 +215,10 @@
 
 <details class="audit-details" id="audit-tiers">
   <summary class="audit-summary">
-    <span class="audit-summary-text">Just need the audit? We have flat rates.</span>
+    <div class="audit-summary-content">
+      <span class="audit-summary-line1">Just need the audit?</span>
+      <span class="audit-summary-line2">We have flat rates.</span>
+    </div>
     <span class="audit-chevron"></span>
   </summary>
   <section class="full-width tiers-section">
