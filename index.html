@@ -15,6 +15,8 @@
   }
   html { scroll-behavior: smooth; }
   body { background: var(--cream); color: var(--charcoal); font-family: var(--sans); font-weight: 300; font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+
+  /* NAV */
   nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: var(--charcoal); padding: 0 48px; height: 60px; display: flex; align-items: center; justify-content: space-between; }
   .nav-logo { font-family: var(--sans); font-size: 11px; font-weight: 400; letter-spacing: 1.8px; text-transform: uppercase; color: var(--ivory); text-decoration: none; }
   .nav-links { display: flex; gap: 36px; list-style: none; }
@@ -22,6 +24,8 @@
   .nav-links a:hover { opacity: 1; }
   @media (max-width: 768px) { nav { padding: 0 24px; } .nav-links { gap: 20px; } }
   @media (max-width: 540px) { .nav-links { display: none; } }
+
+  /* HERO */
   .hero { background: var(--charcoal); color: var(--ivory); padding: 160px 48px 100px; min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; }
   .hero-title { font-family: var(--sans); font-size: clamp(48px, 8vw, 96px); font-weight: 200; letter-spacing: 3px; text-transform: uppercase; line-height: 1.0; color: var(--ivory); margin-bottom: 40px; }
   .hero-sub { font-family: var(--serif); font-size: clamp(18px, 2vw, 24px); font-weight: 300; font-style: italic; color: var(--tan); max-width: 540px; line-height: 1.5; margin-bottom: 24px; }
@@ -30,6 +34,8 @@
   .btn:hover { background: var(--ivory); color: var(--charcoal); }
   .btn-dark { background: var(--charcoal); color: var(--ivory); border-color: var(--charcoal); }
   .btn-dark:hover { background: transparent; color: var(--charcoal); border-color: var(--charcoal); }
+
+  /* SECTIONS */
   section { padding: 96px 48px; max-width: 1200px; margin: 0 auto; }
   section.full-width { max-width: none; padding: 96px 0; }
   .section-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
@@ -38,6 +44,31 @@
   .section-body { font-family: var(--serif); font-size: clamp(18px, 1.8vw, 22px); font-weight: 300; line-height: 1.65; color: var(--charcoal); max-width: 680px; }
   .what-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
   @media (max-width: 768px) { .what-grid { grid-template-columns: 1fr; } }
+
+  /* ENGAGEMENT / HOW WE WORK */
+  .engagement-section { background: var(--ivory); border-top: 2px solid var(--tan); border-bottom: 2px solid var(--tan); }
+  .engagement-section .section-label { color: var(--midtone); }
+  .engagement-section .section-title { color: var(--charcoal); }
+  .engagement-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--tan); border: 2px solid var(--tan); margin-top: 48px; }
+  @media (max-width: 768px) { .engagement-grid { grid-template-columns: 1fr; } }
+  .engagement-card { background: var(--ivory); padding: 48px 36px; display: flex; flex-direction: column; }
+  .engagement-stage { font-family: var(--sans); font-size: 10px; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; color: var(--midtone); margin-bottom: 20px; }
+  .engagement-title { font-family: var(--sans); font-size: 18px; font-weight: 300; letter-spacing: 1.4px; text-transform: uppercase; color: var(--charcoal); margin-bottom: 20px; }
+  .engagement-desc { font-family: var(--serif); font-size: clamp(16px, 1.6vw, 19px); font-weight: 300; line-height: 1.65; color: var(--charcoal); opacity: 0.8; margin-bottom: 32px; }
+  .engagement-price { font-family: var(--sans); font-size: 11px; font-weight: 400; letter-spacing: 1.4px; text-transform: uppercase; color: var(--midtone); padding-top: 20px; border-top: 1px solid var(--tan); margin-top: auto; }
+  .engagement-price a { color: var(--midtone); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* AUDIT ACCORDION */
+  .audit-details { border-bottom: 1px solid var(--tan); }
+  .audit-summary { display: flex; justify-content: space-between; align-items: center; padding: 28px 48px; cursor: pointer; list-style: none; user-select: none; background: var(--cream); transition: background 0.2s; }
+  .audit-summary::-webkit-details-marker { display: none; }
+  .audit-summary::marker { display: none; }
+  .audit-summary:hover { background: rgba(217,207,196,0.35); }
+  .audit-summary-text { font-family: var(--sans); font-size: 11px; font-weight: 400; letter-spacing: 1.8px; text-transform: uppercase; color: var(--midtone); }
+  .audit-chevron { width: 8px; height: 8px; border-right: 1.5px solid var(--midtone); border-bottom: 1.5px solid var(--midtone); transform: rotate(45deg); transition: transform 0.3s ease; flex-shrink: 0; margin-top: -3px; }
+  details[open] .audit-chevron { transform: rotate(-135deg); margin-top: 3px; }
+
+  /* TIERS */
   .tiers-section { background: var(--charcoal); color: var(--ivory); }
   .tiers-section .section-label { color: var(--tan); }
   .tiers-section .section-title { color: var(--ivory); }
@@ -52,40 +83,41 @@
   .tier-features { list-style: none; border-top: 1px solid rgba(251,247,242,0.15); padding-top: 28px; }
   .tier-features li { font-family: var(--sans); font-size: 13px; font-weight: 300; color: var(--ivory); opacity: 0.8; padding: 8px 0; border-bottom: 1px solid rgba(251,247,242,0.08); display: flex; align-items: flex-start; gap: 10px; }
   .tier-features li::before { content: '-'; color: var(--tan); flex-shrink: 0; margin-top: 1px; }
+
+  /* DELIVERABLES */
   .del-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 48px; }
   @media (max-width: 768px) { .del-grid { grid-template-columns: 1fr; } }
   .del-num { font-family: var(--sans); font-size: 11px; font-weight: 400; letter-spacing: 1.4px; color: var(--midtone); margin-bottom: 12px; }
   .del-title { font-family: var(--sans); font-size: 13px; font-weight: 400; letter-spacing: 1.2px; text-transform: uppercase; color: var(--charcoal); margin-bottom: 10px; }
   .del-desc { font-family: var(--serif); font-size: 17px; font-weight: 300; color: var(--charcoal); opacity: 0.75; line-height: 1.6; }
+
+  /* TERMS */
   .terms-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; }
   @media (max-width: 768px) { .terms-grid { grid-template-columns: 1fr; } }
   .terms-title { font-family: var(--sans); font-size: 10px; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; color: var(--midtone); margin-bottom: 20px; }
   .terms-list { list-style: none; }
   .terms-list li { font-family: var(--serif); font-size: 17px; font-weight: 300; color: var(--charcoal); padding: 10px 0; border-bottom: 1px solid var(--tan); display: flex; gap: 12px; }
   .terms-list li::before { content: '.'; color: var(--midtone); flex-shrink: 0; }
+
+  /* CTA */
   .cta-section { background: var(--cream); text-align: center; }
   .cta-section .section-title { max-width: none; }
   .cta-body { font-family: var(--serif); font-size: 20px; font-weight: 300; font-style: italic; color: var(--midtone); margin-bottom: 48px; }
+
+  /* FOOTER */
   footer { background: var(--charcoal); color: var(--ivory); padding: 48px; display: flex; justify-content: space-between; align-items: center; }
   .footer-logo { font-family: var(--sans); font-size: 11px; font-weight: 400; letter-spacing: 1.8px; text-transform: uppercase; color: var(--ivory); }
   .footer-entity { font-family: var(--serif); font-size: 14px; font-weight: 300; color: var(--tan); }
   .footer-url { font-family: var(--sans); font-size: 10px; font-weight: 400; letter-spacing: 1.4px; text-transform: uppercase; color: var(--tan); text-decoration: none; }
   hr { border: none; border-top: 1px solid var(--tan); margin: 0; }
+
+  /* MANIFESTO */
   .manifesto { background: var(--cream); padding: 96px 48px; border-bottom: 1px solid var(--tan); }
   .manifesto-inner { max-width: 760px; margin: 0 auto; }
   .manifesto p { font-family: var(--serif); font-size: clamp(20px, 2.2vw, 26px); font-weight: 300; line-height: 1.72; color: var(--charcoal); margin-bottom: 36px; }
   .manifesto p.manifesto-kicker { font-family: var(--sans); font-size: 17px; font-weight: 400; letter-spacing: 0.04em; color: var(--midtone); margin-bottom: 0; margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--tan); }
-  .engagement-section { background: var(--ivory); border-top: 2px solid var(--tan); border-bottom: 2px solid var(--tan); }
-  .engagement-section .section-label { color: var(--midtone); }
-  .engagement-section .section-title { color: var(--charcoal); }
-  .engagement-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; background: var(--tan); border: 2px solid var(--tan); margin-top: 48px; }
-  @media (max-width: 768px) { .engagement-grid { grid-template-columns: 1fr; } }
-  .engagement-card { background: var(--ivory); padding: 48px 36px; display: flex; flex-direction: column; }
-  .engagement-stage { font-family: var(--sans); font-size: 10px; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; color: var(--midtone); margin-bottom: 20px; }
-  .engagement-title { font-family: var(--sans); font-size: 18px; font-weight: 300; letter-spacing: 1.4px; text-transform: uppercase; color: var(--charcoal); margin-bottom: 20px; }
-  .engagement-desc { font-family: var(--serif); font-size: clamp(16px, 1.6vw, 19px); font-weight: 300; line-height: 1.65; color: var(--charcoal); opacity: 0.8; margin-bottom: 32px; }
-  .engagement-price { font-family: var(--sans); font-size: 11px; font-weight: 400; letter-spacing: 1.4px; text-transform: uppercase; color: var(--midtone); padding-top: 20px; border-top: 1px solid var(--tan); margin-top: auto; }
-  .engagement-price a { color: var(--midtone); text-decoration: underline; text-underline-offset: 3px; }
+
+  /* MOBILE */
   @media (max-width: 768px) {
     .hero { padding: 120px 24px 72px; }
     section { padding: 64px 24px; }
@@ -94,6 +126,7 @@
     footer { padding: 36px 24px; flex-direction: column; gap: 12px; text-align: center; }
     .tier-card { padding: 36px 24px; }
     .engagement-card { padding: 36px 24px; }
+    .audit-summary { padding: 24px 24px; }
   }
   @media (max-width: 480px) {
     .hero { padding: 100px 20px 60px; }
@@ -101,27 +134,29 @@
     .section-inner { padding: 0 20px; }
     .manifesto { padding: 60px 20px; }
     footer { padding: 32px 20px; }
-    .tiers-section { padding: 64px 0; }
     .engagement-section { padding: 64px 0; }
   }
 </style>
 </head>
 <body>
+
 <nav>
   <a href="#" class="nav-logo">New Monday</a>
   <ul class="nav-links">
     <li><a href="#what">What We Do</a></li>
-    <li><a href="#tiers">The Audit</a></li>
+    <li><a href="#engagement">Our Approach</a></li>
     <li><a href="#deliverables">Deliverables</a></li>
     <li><a href="#contact">Get in Touch</a></li>
   </ul>
 </nav>
+
 <div class="hero">
   <h1 class="hero-title">New<br>Monday</h1>
   <p class="hero-sub">We work with production companies and creative agencies who want more from their lead list, and from their business development. The prospect audit is where it starts.</p>
   <p class="hero-tagline">We show you the door, you just have to knock.</p>
-  <div><a href="#tiers" class="btn">View Service Tiers</a></div>
+  <div><a href="#engagement" class="btn">How We Work</a></div>
 </div>
+
 <div class="manifesto">
   <div class="manifesto-inner">
     <p>You're a production company or creative agency with a list of leads. Your plan is to cold call them one by one. We take your list and hyper focus it for success. We analyze your strengths against their weaknesses, so you know you're getting in touch with the perfect fit.</p>
@@ -131,6 +166,7 @@
     <p class="manifesto-kicker">We show you the door. You just have to knock.</p>
   </div>
 </div>
+
 <section id="what">
   <h2 class="section-title">What We Do</h2>
   <div class="what-grid">
@@ -142,64 +178,19 @@
     </div>
   </div>
 </section>
+
 <hr>
-<section class="full-width tiers-section" id="tiers">
-  <div class="section-inner">
-    <p class="section-label">The Audit</p>
-    <h2 class="section-title">Where Every Engagement Starts</h2>
-  </div>
-  <div class="section-inner" style="padding-left: 48px; padding-right: 48px; margin-top: 0;">
-    <div class="tiers-grid">
-      <div class="tier-card">
-        <p class="tier-label">Tier 01</p>
-        <h3 class="tier-name">Foundation</h3>
-        <p class="tier-contacts">Up to 25 leads</p>
-        <p class="tier-price">$497</p>
-        <ul class="tier-features">
-          <li>Scored prospect audit</li>
-          <li>5-touch outreach sequences</li>
-          <li>Competitive hooks, top 5</li>
-        </ul>
-      </div>
-      <div class="tier-card featured">
-        <p class="tier-label">Tier 02 / Most Popular</p>
-        <h3 class="tier-name">Standard</h3>
-        <p class="tier-contacts">Up to 50 leads</p>
-        <p class="tier-price">$997</p>
-        <ul class="tier-features">
-          <li>Scored prospect audit</li>
-          <li>5-touch outreach sequences</li>
-          <li>Competitive analysis, top 10</li>
-        </ul>
-      </div>
-      <div class="tier-card">
-        <p class="tier-label">Tier 03</p>
-        <h3 class="tier-name">Priority</h3>
-        <p class="tier-contacts">Up to 100 leads</p>
-        <p class="tier-price">$1,797</p>
-        <ul class="tier-features">
-          <li>Scored prospect audit</li>
-          <li>5-touch outreach sequences</li>
-          <li>Full competitive analysis</li>
-          <li>Priority + 1 revision round</li>
-        </ul>
-      </div>
-    </div>
-    <div style="margin-top: 48px; text-align: center;">
-      <a href="#contact" class="btn">Start the Conversation</a>
-    </div>
-  </div>
-</section>
+
 <section class="full-width engagement-section" id="engagement">
   <div class="section-inner">
-    <p class="section-label">The Full Engagement</p>
+    <p class="section-label">How We Work</p>
     <h2 class="section-title">Three Stages, One Relationship</h2>
     <div class="engagement-grid">
       <div class="engagement-card">
         <p class="engagement-stage">Stage 01 / Entry</p>
         <h3 class="engagement-title">The Audit</h3>
-        <p class="engagement-desc">We score your leads, build your outreach sequences, and map the competitive landscape. Ready-to-use files delivered in 3 business days. Every engagement begins here.</p>
-        <p class="engagement-price">From $497 / <a href="#tiers">view audit tiers</a></p>
+        <p class="engagement-desc">We score your leads, build your outreach sequences, and map the competitive landscape. Ready-to-use files in 3 business days. This is where we learn each other.</p>
+        <p class="engagement-price">From $497 / <a href="#audit-tiers">see flat rates</a></p>
       </div>
       <div class="engagement-card">
         <p class="engagement-stage">Stage 02 / Retained</p>
@@ -214,8 +205,66 @@
         <p class="engagement-price">Let's talk.</p>
       </div>
     </div>
+    <div style="margin-top: 48px; text-align: center;">
+      <a href="#contact" class="btn" style="border-color: var(--tan); color: var(--charcoal);">Start the Conversation</a>
+    </div>
   </div>
 </section>
+
+<details class="audit-details" id="audit-tiers">
+  <summary class="audit-summary">
+    <span class="audit-summary-text">Just need the audit? We have flat rates.</span>
+    <span class="audit-chevron"></span>
+  </summary>
+  <section class="full-width tiers-section">
+    <div class="section-inner">
+      <p class="section-label">The Audit, On Its Own</p>
+      <h2 class="section-title">Flat Rates, No Commitment</h2>
+    </div>
+    <div class="section-inner" style="padding-left: 48px; padding-right: 48px; margin-top: 0;">
+      <div class="tiers-grid">
+        <div class="tier-card">
+          <p class="tier-label">Tier 01</p>
+          <h3 class="tier-name">Foundation</h3>
+          <p class="tier-contacts">Up to 25 leads</p>
+          <p class="tier-price">$497</p>
+          <ul class="tier-features">
+            <li>Scored prospect audit</li>
+            <li>5-touch outreach sequences</li>
+            <li>Competitive hooks, top 5</li>
+          </ul>
+        </div>
+        <div class="tier-card featured">
+          <p class="tier-label">Tier 02 / Most Popular</p>
+          <h3 class="tier-name">Standard</h3>
+          <p class="tier-contacts">Up to 50 leads</p>
+          <p class="tier-price">$997</p>
+          <ul class="tier-features">
+            <li>Scored prospect audit</li>
+            <li>5-touch outreach sequences</li>
+            <li>Competitive analysis, top 10</li>
+          </ul>
+        </div>
+        <div class="tier-card">
+          <p class="tier-label">Tier 03</p>
+          <h3 class="tier-name">Priority</h3>
+          <p class="tier-contacts">Up to 100 leads</p>
+          <p class="tier-price">$1,797</p>
+          <ul class="tier-features">
+            <li>Scored prospect audit</li>
+            <li>5-touch outreach sequences</li>
+            <li>Full competitive analysis</li>
+            <li>Priority + 1 revision round</li>
+          </ul>
+        </div>
+      </div>
+      <div style="margin-top: 48px; text-align: center;">
+        <a href="#contact" class="btn">Get in Touch</a>
+      </div>
+    </div>
+  </section>
+</details>
+
 <section id="deliverables">
   <p class="section-label">What You Receive</p>
   <h2 class="section-title">Deliverables</h2>
@@ -237,7 +286,9 @@
     </div>
   </div>
 </section>
+
 <hr>
+
 <section>
   <p class="section-label">The Details</p>
   <div class="terms-grid">
@@ -251,17 +302,21 @@
     </div>
   </div>
 </section>
+
 <hr>
+
 <section id="contact" class="cta-section">
   <p class="section-label">Get Started</p>
   <h2 class="section-title" style="max-width: none; text-align: center;">Ready to Start the Conversation?</h2>
   <p class="cta-body">Whether you want a one-time audit or a long-term partner, it starts the same way.</p>
   <a href="mailto:hello@newmonday.biz" class="btn btn-dark">hello@newmonday.biz</a>
 </section>
+
 <footer>
   <span class="footer-logo">New Monday</span>
   <span class="footer-entity">New Monday LLC</span>
   <a href="https://newmonday.biz" class="footer-url">newmonday.biz</a>
 </footer>
+
 </body>
 </html>
