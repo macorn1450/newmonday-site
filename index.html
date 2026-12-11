@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>New Monday</title>
+<meta name="description" content="New Monday turns your lead list into a scored prospect audit, ready-to-send outreach sequences and competitive intelligence, delivered in 3 business days.">
+<meta property="og:title" content="New Monday">
+<meta property="og:description" content="We show you the door, you just have to knock. Prospect audits and outreach systems for production companies and creative agencies.">
+<meta property="og:url" content="https://newmonday.biz">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#313131">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23313131'/%3E%3Ctext x='32' y='42' font-family='Helvetica,Arial,sans-serif' font-size='26' font-weight='300' letter-spacing='1' fill='%23FBF7F2' text-anchor='middle'%3ENM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
@@ -23,7 +30,7 @@
   .nav-links a { font-family: var(--sans); font-size: 10px; font-weight: 400; letter-spacing: 1.4px; text-transform: uppercase; color: var(--ivory); text-decoration: none; opacity: 0.75; transition: opacity 0.2s; }
   .nav-links a:hover { opacity: 1; }
   @media (max-width: 768px) { nav { padding: 0 24px; } .nav-links { gap: 20px; } }
-  @media (max-width: 540px) { .nav-links { display: none; } }
+  @media (max-width: 540px) { .nav-links li { display: none; } .nav-links li:last-child { display: block; } }
 
   /* HERO */
   .hero { background: var(--charcoal); color: var(--ivory); padding: 160px 48px 100px; min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-end; }
@@ -87,7 +94,7 @@
   .tier-features li::before { content: '-'; color: var(--tan); flex-shrink: 0; margin-top: 1px; }
 
   /* DELIVERABLES */
-  .del-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 48px; }
+  .del-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
   @media (max-width: 768px) { .del-grid { grid-template-columns: 1fr; } }
   .del-num { font-family: var(--sans); font-size: 11px; font-weight: 400; letter-spacing: 1.4px; color: var(--midtone); margin-bottom: 12px; }
   .del-title { font-family: var(--sans); font-size: 13px; font-weight: 400; letter-spacing: 1.2px; text-transform: uppercase; color: var(--charcoal); margin-bottom: 10px; }
@@ -119,6 +126,45 @@
   .manifesto p { font-family: var(--serif); font-size: clamp(20px, 2.2vw, 26px); font-weight: 300; line-height: 1.72; color: var(--charcoal); margin-bottom: 36px; }
   .manifesto p.manifesto-kicker { font-family: var(--sans); font-size: 17px; font-weight: 400; letter-spacing: 0.04em; color: var(--midtone); margin-bottom: 0; margin-top: 56px; padding-top: 40px; border-top: 1px solid var(--tan); }
 
+
+  /* WHO IT'S FOR */
+  .who-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; }
+  @media (max-width: 768px) { .who-grid { grid-template-columns: 1fr; gap: 36px; } }
+  .who-item { border-top: 1px solid var(--tan); padding-top: 24px; }
+  .who-title { font-family: var(--sans); font-size: 13px; font-weight: 400; letter-spacing: 1.2px; text-transform: uppercase; color: var(--charcoal); margin-bottom: 12px; }
+  .who-desc { font-family: var(--serif); font-size: 17px; font-weight: 300; line-height: 1.6; color: var(--charcoal); opacity: 0.8; }
+  .positioning { font-family: var(--serif); font-size: clamp(20px, 2.2vw, 26px); font-style: italic; font-weight: 300; line-height: 1.5; color: var(--charcoal); max-width: 760px; margin-bottom: 64px; }
+
+  /* WHY COMPETITOR AUDITS */
+  .why-section { background: var(--charcoal); color: var(--ivory); }
+  .why-section .section-label { color: var(--tan); }
+  .why-section .section-title { color: var(--ivory); }
+  .why-lede { font-family: var(--serif); font-size: clamp(20px, 2.2vw, 26px); font-weight: 300; line-height: 1.6; color: var(--ivory); max-width: 760px; margin-bottom: 64px; }
+  .why-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; background: rgba(251,247,242,0.12); border: 1px solid rgba(251,247,242,0.12); }
+  @media (max-width: 768px) { .why-grid { grid-template-columns: 1fr; } }
+  .why-item { background: var(--charcoal); padding: 40px 36px; }
+  .why-num { font-family: var(--sans); font-size: 11px; font-weight: 400; letter-spacing: 1.4px; color: var(--tan); margin-bottom: 14px; }
+  .why-title { font-family: var(--sans); font-size: 14px; font-weight: 400; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ivory); margin-bottom: 12px; }
+  .why-desc { font-family: var(--serif); font-size: 18px; font-weight: 300; line-height: 1.6; color: var(--ivory); opacity: 0.78; }
+  .why-quote { font-family: var(--serif); font-size: clamp(22px, 2.6vw, 30px); font-style: italic; font-weight: 300; color: var(--tan); text-align: center; max-width: 820px; margin: 72px auto 0; line-height: 1.45; }
+  @media (max-width: 768px) { .why-item { padding: 32px 24px; } }
+
+  /* SAMPLE OUTPUT */
+  .sample-wrap { overflow-x: auto; border: 1px solid var(--tan); background: var(--ivory); }
+  .sample-table { width: 100%; min-width: 760px; border-collapse: collapse; font-family: var(--sans); font-size: 13px; }
+  .sample-table th { font-size: 10px; font-weight: 400; letter-spacing: 1.6px; text-transform: uppercase; color: var(--ivory); background: var(--charcoal); text-align: left; padding: 14px 16px; white-space: nowrap; }
+  .sample-table td { padding: 14px 16px; border-top: 1px solid var(--tan); vertical-align: top; color: var(--charcoal); font-weight: 300; }
+  .sample-table td.hook { font-family: var(--serif); font-size: 15px; font-style: italic; }
+  .fit { display: inline-block; font-size: 10px; font-weight: 500; letter-spacing: 1.4px; padding: 4px 10px; border-radius: 3px; }
+  .fit-high { background: var(--charcoal); color: var(--ivory); }
+  .fit-med { background: var(--tan); color: var(--charcoal); }
+  .score { font-weight: 400; }
+  .sample-note { font-family: var(--sans); font-size: 10px; font-weight: 400; letter-spacing: 1.6px; text-transform: uppercase; color: var(--midtone); margin-top: 16px; }
+  .sample-intro { font-family: var(--serif); font-size: 19px; font-weight: 300; line-height: 1.6; max-width: 680px; margin-bottom: 40px; opacity: 0.85; }
+  .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-outline-dark { color: var(--charcoal); border-color: var(--charcoal); }
+  .btn-outline-dark:hover { background: var(--charcoal); color: var(--ivory); }
+
   /* MOBILE */
   @media (max-width: 768px) {
     .hero { padding: 120px 24px 72px; }
@@ -147,7 +193,8 @@
   <ul class="nav-links">
     <li><a href="#what">What We Do</a></li>
     <li><a href="#engagement">Our Approach</a></li>
-    <li><a href="#deliverables">Deliverables</a></li>
+    <li><a href="#why">Why Competitors</a></li>
+    <li><a href="#sample">Sample</a></li>
     <li><a href="#contact">Get in Touch</a></li>
   </ul>
 </nav>
@@ -169,6 +216,28 @@
   </div>
 </div>
 
+
+<section id="who">
+  <p class="section-label">Who It's For</p>
+  <p class="positioning">New Monday helps production companies and creative agencies turn a lead list that's going nowhere into a focused outreach system, in 3 business days.</p>
+  <div class="who-grid">
+    <div class="who-item">
+      <p class="who-title">Production Companies</p>
+      <p class="who-desc">Studios with a strong reel and a long list of brands they'd love to work with, but no time to research which ones are actually ready to buy.</p>
+    </div>
+    <div class="who-item">
+      <p class="who-title">Creative Agencies</p>
+      <p class="who-desc">Boutique shops that win on craft and relationships, and want new business to feel as considered as the work itself.</p>
+    </div>
+    <div class="who-item">
+      <p class="who-title">Founders Who Do Their Own BD</p>
+      <p class="who-desc">Owners and managing directors who sell between projects and need every outreach touch to count.</p>
+    </div>
+  </div>
+</section>
+
+<hr>
+
 <section id="what">
   <h2 class="section-title">What We Do</h2>
   <div class="what-grid">
@@ -182,6 +251,38 @@
 </section>
 
 <hr>
+
+
+<section class="full-width why-section" id="why">
+  <div class="section-inner">
+    <p class="section-label">Why Competitor Audits</p>
+    <h2 class="section-title">Your Prospects Are Already Comparing</h2>
+    <p class="why-lede">Every brand you want to work with is watching its competitors. A competitor audit shows you what they're watching, where they're falling behind, and how to open the conversation with something they actually care about.</p>
+    <div class="why-grid">
+      <div class="why-item">
+        <p class="why-num">01</p>
+        <p class="why-title">The Gap Is the Opener</p>
+        <p class="why-desc">"Your two closest competitors launched video series this year, and you haven't." That line gets a reply. "We'd love to work with you" usually doesn't.</p>
+      </div>
+      <div class="why-item">
+        <p class="why-num">02</p>
+        <p class="why-title">You Arrive as the Fix</p>
+        <p class="why-desc">When you name a problem before the prospect does, you stop being one more vendor in the inbox and start being the team that already understands their market.</p>
+      </div>
+      <div class="why-item">
+        <p class="why-num">03</p>
+        <p class="why-title">Proof They Can't Argue With</p>
+        <p class="why-desc">Competitors' results are public: views, launches, campaigns, hires. Pointing to real work in their category is more persuasive than any claim about your own.</p>
+      </div>
+      <div class="why-item">
+        <p class="why-num">04</p>
+        <p class="why-title">Better Fit, Fewer Wasted Calls</p>
+        <p class="why-desc">Seeing who is already investing, and who is falling behind, tells you which leads are ready now and which can wait. Your time goes to the doors most likely to open.</p>
+      </div>
+    </div>
+    <p class="why-quote">Cold outreach asks for attention. Competitive insight earns it.</p>
+  </div>
+</section>
 
 <section class="full-width engagement-section" id="engagement">
   <div class="section-inner">
@@ -226,7 +327,7 @@
       <p class="section-label">The Audit, On Its Own</p>
       <h2 class="section-title">Flat Rates, No Commitment</h2>
     </div>
-    <div class="section-inner" style="padding-left: 48px; padding-right: 48px; margin-top: 0;">
+    <div class="section-inner">
       <div class="tiers-grid">
         <div class="tier-card">
           <p class="tier-label">Tier 01</p>
@@ -277,12 +378,12 @@
     <div class="del-item">
       <p class="del-num">01</p>
       <p class="del-title">Scored Prospect Audit</p>
-      <p class="del-desc">Every contact scored on fit, seniority, accessibility, production match, and overall priority, delivered as a ready-to-filter .xlsx file.</p>
+      <p class="del-desc">Every lead scored on fit, seniority, accessibility, production match, and overall priority, delivered as a ready-to-filter .xlsx file.</p>
     </div>
     <div class="del-item">
       <p class="del-num">02</p>
       <p class="del-title">Outreach Sequences</p>
-      <p class="del-desc">LinkedIn connect request (300 chars max), follow-up DM, and three emails per HIGH-fit contact. Copy-paste ready, no editing required.</p>
+      <p class="del-desc">LinkedIn connect request (300 chars max), follow-up DM, and three emails per HIGH-fit lead. Copy-paste ready, no editing required.</p>
     </div>
     <div class="del-item">
       <p class="del-num">03</p>
@@ -290,6 +391,28 @@
       <p class="del-desc">3 named competitors per top-tier prospect, gap diagnosis, and a verbatim outreach hook that positions you against their current vendor.</p>
     </div>
   </div>
+</section>
+
+
+<hr>
+
+<section id="sample">
+  <p class="section-label">Sample Output</p>
+  <h2 class="section-title">What an Audit Looks Like</h2>
+  <p class="sample-intro">A few rows from a scored audit. Every lead gets a fit rating, a score, the gap we found, and the hook that opens the conversation.</p>
+  <div class="sample-wrap">
+    <table class="sample-table">
+      <thead>
+        <tr><th>Fit</th><th>Score</th><th>Lead</th><th>Company</th><th>Gap Found</th><th>Top Competitor</th><th>Outreach Hook</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="fit fit-high">High</span></td><td class="score">92</td><td>VP, Brand Marketing</td><td>Regional health network</td><td>No patient story content since 2023</td><td>Two rival systems running monthly doc series</td><td class="hook">Your neighbours are telling patient stories every month. Yours have gone quiet.</td></tr>
+        <tr><td><span class="fit fit-high">High</span></td><td class="score">88</td><td>Head of Content</td><td>Outdoor apparel brand</td><td>Product videos only, no brand film</td><td>Category leader's brand film at 2M views</td><td class="hook">You have the product. What you don't have yet is the story behind it.</td></tr>
+        <tr><td><span class="fit fit-med">Med</span></td><td class="score">71</td><td>Director of Communications</td><td>Mid-size fintech</td><td>Exec voices absent from LinkedIn</td><td>Competitor CEO posting weekly video</td><td class="hook">Your CEO has a point of view. Right now only your competitor's is being heard.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="sample-note">Illustrative sample. Names and details changed.</p>
 </section>
 
 <hr>
@@ -313,8 +436,11 @@
 <section id="contact" class="cta-section">
   <p class="section-label">Get Started</p>
   <h2 class="section-title" style="max-width: none; text-align: center;">Ready to Start the Conversation?</h2>
-  <p class="cta-body">Whether you want a one-time audit or a long-term partner, it starts the same way.</p>
-  <a href="mailto:hello@newmonday.biz" class="btn btn-dark">hello@newmonday.biz</a>
+  <p class="cta-body">Whether you want a one-time audit or a long-term partner, it starts the same way: a free 20-minute call about your pipeline.</p>
+  <div class="cta-buttons">
+    <a href="mailto:hello@newmonday.biz?subject=Book%20a%2020-minute%20call" class="btn btn-dark">Book a 20-Minute Call</a>
+    <a href="mailto:hello@newmonday.biz" class="btn btn-outline-dark">hello@newmonday.biz</a>
+  </div>
 </section>
 
 <footer>
