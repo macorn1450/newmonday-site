@@ -9,6 +9,11 @@
 <meta property="og:description" content="We show you the door, you just have to knock. Prospect audits and outreach systems for production companies and creative agencies.">
 <meta property="og:url" content="https://newmonday.biz">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://newmonday.biz/link-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="New Monday. We show you the door, you just have to knock.">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#313131">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23313131'/%3E%3Ctext x='32' y='42' font-family='Helvetica,Arial,sans-serif' font-size='26' font-weight='300' letter-spacing='1' fill='%23FBF7F2' text-anchor='middle'%3ENM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,13 +49,17 @@
   .door .soft { stroke: var(--midtone); stroke-width: 1.4; }
   .door .solid { fill: var(--charcoal); }
   .door .sun { fill: var(--tan); stroke: none; }
-  /* Narrow screens: the door stands beside the title, floor line on the "Monday" baseline */
-  @media (max-width: 880px) {
-    .door { top: auto; bottom: calc(100% - var(--title) * 1.85); right: 0; height: auto; width: min(var(--title) * 2.45, 100% - var(--title) * 4.7); stroke-width: 2.8; }
+  .hero-sub { max-width: min(540px, 100% - 230px); }
+  /* Phones: the paragraph moves below, so the door still runs from the title to the tagline */
+  @media (max-width: 600px) {
+    .hero { --title: min(48px, 18vw - 24px); }
+    .hero-inner { display: grid; }
+    .hero-title { grid-area: 1 / 1; margin-bottom: 20px; }
+    .hero-tagline { grid-area: 2 / 1; margin-bottom: 40px; max-width: calc(100% - 140px); }
+    .hero-sub { grid-area: 3 / 1; max-width: none; margin-bottom: 0; }
+    .door { grid-area: 1 / 1 / 3 / 2; height: calc(100% - var(--title) * 0.13 - 48px); right: 0; stroke-width: 2.8; }
     .door .soft { stroke-width: 2; }
   }
-  /* Short screens: keep the arch clear of the nav */
-  @media (max-width: 880px) and (max-height: 700px) { .door { width: min(var(--title) * 1.4, 100% - var(--title) * 4.7); } }
 
   /* BUTTONS */
   .btn { display: inline-block; font-size: 11px; font-weight: 400; letter-spacing: 1.4px; text-transform: uppercase; color: var(--ivory); background: transparent; border: 1px solid var(--ivory); border-radius: 4px; padding: 14px 36px; text-decoration: none; transition: background 0.25s, color 0.25s; }
@@ -119,6 +128,48 @@
     section { padding: 56px 20px; }
     hr { margin: 0 20px; }
   }
+
+  /* LINE ART: right-aligned beside its text, from the top of the first line to the foot of the last */
+  html, body { overflow-x: hidden; overflow-x: clip; }
+  .art { display: block; fill: none; stroke: var(--charcoal); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+  .art .soft, .art .softline { stroke: var(--midtone); stroke-width: 1.1; }
+  .art .solid { fill: var(--cream); }
+  .art .none { stroke: none; }
+  .art .sun { fill: var(--tan); stroke: none; }
+  .art .line { stroke: var(--charcoal); }
+  .art .dash { stroke-dasharray: 3 4; }
+  .rows { display: grid; gap: 72px; }
+  .row { position: relative; }
+  .row .item-title { font-size: 16px; line-height: 24px; margin-bottom: 12px; }
+  .row .item-desc { font-size: 21px; line-height: 32px; max-width: 470px; }
+  .file { position: absolute; right: 0; top: 6px; height: calc(100% - 6px - 10px); }
+  .sunrule { display: flex; align-items: flex-end; gap: 16px; max-width: 1104px; margin: 0 auto; }
+  .sunrule::before { content: ''; flex: 1; height: 1px; background: var(--tan); }
+  .sunrule svg { width: 72px; }
+  .close { position: relative; }
+  .close .lede { max-width: 520px; }
+  .sunrise { position: absolute; right: 0; top: 6px; height: calc(100% - 6px); stroke-width: 2.4; }
+  .sunrise .soft { stroke-width: 1.8; }
+  @media (max-width: 1100px) {
+    .close .lede { max-width: 270px; }
+    .close .btn-row { flex-direction: column; align-items: flex-start; }
+    .sunrise { right: -48px; transform: translateX(50%); }
+  }
+  @media (max-width: 768px) {
+    .sunrule { margin: 0 24px; }
+    .rows { --w: clamp(100px, 30vw, 132px); gap: 56px; }
+    .row .item-desc { font-size: 18px; line-height: 27px; max-width: calc(100% - var(--w) - 24px); }
+    .file { top: auto; bottom: 8px; height: auto; width: var(--w); stroke-width: 2.2; }
+    .file .soft, .file .softline { stroke-width: 1.7; }
+    .sunrise { right: -24px; }
+  }
+  @media (max-width: 600px) {
+    .close .lede { max-width: none; margin-bottom: 48px; }
+    .sunrise { top: auto; bottom: 0; height: 112px; stroke-width: 3.6; }
+    .sunrise .soft { stroke-width: 2.8; }
+  }
+  @media (max-width: 480px) { .sunrise { right: -20px; } }
+  @media (max-width: 370px) { .sunrise { display: none; } }
 </style>
 </head>
 <body>
@@ -192,7 +243,7 @@
   </div>
 </section>
 
-<hr>
+<div class="sunrule" aria-hidden="true"><svg class="art" viewBox="24 0 72 41"><path class="sun line" d="M46 40a14 14 0 0 1 28 0Z"/><path d="M40 40a20 20 0 0 1 40 0"/><path class="soft" d="M84.1 33.5L90.9 31.7"/><path d="M81.7 27.5L93.8 20.5"/><path class="soft" d="M77.7 22.3L82.6 17.4"/><path d="M72.5 18.3L79.5 6.2"/><path class="soft" d="M66.5 15.9L68.3 9.1"/><path d="M60 15L60 1"/><path class="soft" d="M53.5 15.9L51.7 9.1"/><path d="M47.5 18.3L40.5 6.2"/><path class="soft" d="M42.3 22.3L37.4 17.4"/><path d="M38.3 27.5L26.2 20.5"/><path class="soft" d="M35.9 33.5L29.1 31.7"/></svg></div>
 
 <section id="why">
   <h2 class="section-label">Why Competitors?</h2>
@@ -295,16 +346,19 @@
 <section id="deliverables">
   <h2 class="section-label">Deliverables</h2>
   <p class="lede">What you receive: three files, ready to use the day they land. Lead lists change fast, so most clients refresh quarterly.</p>
-  <div class="grid">
-    <div class="item">
+  <div class="rows">
+    <div class="row">
+      <svg class="art file" viewBox="59 27 202 173" aria-hidden="true"><path class="ground" d="M49 200H3000"/><path d="M60 200V40H76V28H92V16H228V28H244V40H260V200"/><path class="soft" d="M70 200V50H250V200"/><path d="M92.8 68L100 68"/><path d="M92.6 66.9L95.7 65.6"/><path d="M92 66L97.1 60.9"/><path d="M91.1 65.4L92.4 62.3"/><path d="M90 65.2L90 58"/><path d="M88.9 65.4L87.6 62.3"/><path d="M88 66L82.9 60.9"/><path d="M87.4 66.9L84.3 65.6"/><path d="M87.2 68L80 68"/><path d="M87.4 69.1L84.3 70.4"/><path d="M88 70L82.9 75.1"/><path d="M88.9 70.6L87.6 73.7"/><path d="M90 70.8L90 78"/><path d="M91.1 70.6L92.4 73.7"/><path d="M92 70L97.1 75.1"/><path d="M92.6 69.1L95.7 70.4"/><circle cx="90" cy="68" r="1.4"/><path d="M112 68H158"/><path class="sun line" d="M174 63h62v10h-62z"/><path d="M92.8 94L100 94"/><path d="M92.6 92.9L95.7 91.6"/><path d="M92 92L97.1 86.9"/><path d="M91.1 91.4L92.4 88.3"/><path d="M90 91.2L90 84"/><path d="M88.9 91.4L87.6 88.3"/><path d="M88 92L82.9 86.9"/><path d="M87.4 92.9L84.3 91.6"/><path d="M87.2 94L80 94"/><path d="M87.4 95.1L84.3 96.4"/><path d="M88 96L82.9 101.1"/><path d="M88.9 96.6L87.6 99.7"/><path d="M90 96.8L90 104"/><path d="M91.1 96.6L92.4 99.7"/><path d="M92 96L97.1 101.1"/><path d="M92.6 95.1L95.7 96.4"/><circle cx="90" cy="94" r="1.4"/><path d="M112 94H158"/><path class="sun line" d="M174 89h56v10h-56z"/><circle cx="90" cy="120" r="4.5" class="soft"/><path class="soft" d="M112 120H158"/><path class="soft" d="M174 115h34v10h-34z"/><path d="M92.8 146L100 146"/><path d="M92.6 144.9L95.7 143.6"/><path d="M92 144L97.1 138.9"/><path d="M91.1 143.4L92.4 140.3"/><path d="M90 143.2L90 136"/><path d="M88.9 143.4L87.6 140.3"/><path d="M88 144L82.9 138.9"/><path d="M87.4 144.9L84.3 143.6"/><path d="M87.2 146L80 146"/><path d="M87.4 147.1L84.3 148.4"/><path d="M88 148L82.9 153.1"/><path d="M88.9 148.6L87.6 151.7"/><path d="M90 148.8L90 156"/><path d="M91.1 148.6L92.4 151.7"/><path d="M92 148L97.1 153.1"/><path d="M92.6 147.1L95.7 148.4"/><circle cx="90" cy="146" r="1.4"/><path d="M112 146H158"/><path class="sun line" d="M174 141h48v10h-48z"/><circle cx="90" cy="172" r="4.5" class="soft"/><path class="soft" d="M112 172H158"/><path class="soft" d="M174 167h24v10h-24z"/><path class="soft" d="M112 32H208"/></svg>
       <p class="item-title">Scored Prospect Audit</p>
       <p class="item-desc">Every lead scored on fit, seniority, accessibility, production match, and overall priority, delivered as a ready-to-filter .xlsx file.</p>
     </div>
-    <div class="item">
+    <div class="row">
+      <svg class="art file" viewBox="69 19 208 181" aria-hidden="true"><path class="ground" d="M59 200H3000"/><path class="solid" d="M126 20h150v110h-150z"/><path class="solid softline" d="M112 35h150v110h-150z"/><path class="solid" d="M98 50h150v110h-150z"/><path class="solid softline" d="M84 65h150v110h-150z"/><path class="solid" d="M70 80h150v120h-150z"/><path d="M70 80L145 146L220 80M70 200L126 129M220 200L164 129"/><circle cx="145" cy="142" r="19" class="solid"/><path class="sun line" d="M133 146a12 12 0 0 1 24 0Z"/><path d="M159.5 146L164 146"/><path d="M157.6 138.8L159.7 137.5"/><path d="M152.3 133.4L154.5 129.5"/><path d="M145 131.5L145 129"/><path d="M137.8 133.4L135.5 129.5"/><path d="M132.4 138.8L130.3 137.5"/><path d="M130.5 146L126 146"/></svg>
       <p class="item-title">Outreach Sequences</p>
       <p class="item-desc">LinkedIn connect request (300 chars max), follow-up DM, and three emails per HIGH-fit lead. Copy-paste ready, then tuned on your 30-day call once replies come in.</p>
     </div>
-    <div class="item">
+    <div class="row">
+      <svg class="art file" viewBox="14 42 292 158" aria-hidden="true"><path class="ground" d="M4 200H3000"/><path class="soft" d="M120 200a40 40 0 0 1 80 0"/><path d="M85 200a75 75 0 0 1 150 0"/><path class="soft" d="M50 200a110 110 0 0 1 220 0"/><path d="M15 200a145 145 0 0 1 290 0"/><path class="soft" d="M198.6 189.6L300.1 162.5"/><path class="soft" d="M194.6 180L285.6 127.5"/><path class="soft" d="M188.3 171.7L271.7 88.3"/><path class="soft" d="M180 165.4L232.5 74.4"/><path class="soft" d="M170.4 161.4L197.5 59.9"/><path class="soft" d="M160 160L160 42"/><path class="soft" d="M149.6 161.4L122.5 59.9"/><path class="soft" d="M140 165.4L87.5 74.4"/><path class="soft" d="M131.7 171.7L48.3 88.3"/><path class="soft" d="M125.4 180L34.4 127.5"/><path class="soft" d="M121.4 189.6L19.9 162.5"/><path class="sun line" d="M138 200a22 22 0 0 1 44 0Z"/><circle cx="73.3" cy="132.3" r="16" class="solid none"/><path d="M77.2 132.3L87.3 132.3"/><path d="M76.9 130.8L81.3 129"/><path d="M76.1 129.5L83.2 122.4"/><path d="M74.8 128.7L76.6 124.3"/><path d="M73.3 128.4L73.3 118.3"/><path d="M71.8 128.7L70 124.3"/><path d="M70.5 129.5L63.4 122.4"/><path d="M69.7 130.8L65.3 129"/><path d="M69.4 132.3L59.3 132.3"/><path d="M69.7 133.8L65.3 135.6"/><path d="M70.5 135.1L63.4 142.2"/><path d="M71.8 135.9L70 140.3"/><path d="M73.3 136.2L73.3 146.3"/><path d="M74.8 135.9L76.6 140.3"/><path d="M76.1 135.1L83.2 142.2"/><path d="M76.9 133.8L81.3 135.6"/><circle cx="73.3" cy="132.3" r="2"/><circle cx="139.8" cy="56.4" r="16" class="solid none"/><path d="M143.7 56.4L153.8 56.4"/><path d="M143.4 54.9L147.8 53.1"/><path d="M142.6 53.6L149.7 46.5"/><path d="M141.3 52.8L143.1 48.4"/><path d="M139.8 52.5L139.8 42.4"/><path d="M138.3 52.8L136.5 48.4"/><path d="M137 53.6L129.9 46.5"/><path d="M136.2 54.9L131.8 53.1"/><path d="M135.9 56.4L125.8 56.4"/><path d="M136.2 57.9L131.8 59.7"/><path d="M137 59.2L129.9 66.3"/><path d="M138.3 60L136.5 64.4"/><path d="M139.8 60.3L139.8 70.4"/><path d="M141.3 60L143.1 64.4"/><path d="M142.6 59.2L149.7 66.3"/><path d="M143.4 57.9L147.8 59.7"/><circle cx="139.8" cy="56.4" r="2"/><circle cx="197.5" cy="135" r="16" class="solid none"/><path d="M201.4 135L211.5 135"/><path d="M201.1 133.5L205.5 131.7"/><path d="M200.3 132.2L207.4 125.1"/><path d="M199 131.4L200.8 127"/><path d="M197.5 131.1L197.5 121"/><path d="M196 131.4L194.2 127"/><path d="M194.7 132.2L187.6 125.1"/><path d="M193.9 133.5L189.5 131.7"/><path d="M193.6 135L183.5 135"/><path d="M193.9 136.5L189.5 138.3"/><path d="M194.7 137.8L187.6 144.9"/><path d="M196 138.6L194.2 143"/><path d="M197.5 138.9L197.5 149"/><path d="M199 138.6L200.8 143"/><path d="M200.3 137.8L207.4 144.9"/><path d="M201.1 136.5L205.5 138.3"/><circle cx="197.5" cy="135" r="2"/><circle cx="257.1" cy="148.4" r="13" class="solid dash"/></svg>
       <p class="item-title">Competitive Analysis</p>
       <p class="item-desc">3 named competitors per top-tier prospect, gap diagnosis, and a verbatim outreach hook that positions you against their current vendor.</p>
     </div>
@@ -331,7 +385,7 @@
   <p class="sample-note">Illustrative sample. Names and details changed.</p>
 </section>
 
-<hr>
+<div class="sunrule" aria-hidden="true"><svg class="art" viewBox="24 0 72 41"><path class="sun line" d="M46 40a14 14 0 0 1 28 0Z"/><path d="M40 40a20 20 0 0 1 40 0"/><path class="soft" d="M84.1 33.5L90.9 31.7"/><path d="M81.7 27.5L93.8 20.5"/><path class="soft" d="M77.7 22.3L82.6 17.4"/><path d="M72.5 18.3L79.5 6.2"/><path class="soft" d="M66.5 15.9L68.3 9.1"/><path d="M60 15L60 1"/><path class="soft" d="M53.5 15.9L51.7 9.1"/><path d="M47.5 18.3L40.5 6.2"/><path class="soft" d="M42.3 22.3L37.4 17.4"/><path d="M38.3 27.5L26.2 20.5"/><path class="soft" d="M35.9 33.5L29.1 31.7"/></svg></div>
 
 <section id="details">
   <h2 class="section-label">The Details</h2>
@@ -367,12 +421,15 @@
 <hr>
 
 <section id="contact">
+  <div class="close">
+  <svg class="art sunrise" viewBox="112 12 776 388" aria-hidden="true"><path class="ground" d="M112 400H6000"/><path class="sun line" d="M390 400a110 110 0 0 1 220 0Z"/><path d="M376 400a124 124 0 0 1 248 0"/><path class="soft" d="M364 400a136 136 0 0 1 272 0"/><path class="soft" d="M358 400a142 142 0 0 1 284 0"/><path class="soft" d="M657.1 383.5L768.5 371.8"/><path d="M654.5 367.1L822.8 331.4"/><path class="soft" d="M650.3 351.2L756.8 316.6"/><path d="M644.3 335.7L856.3 241.4"/><path class="soft" d="M636.8 321L733.8 265"/><path d="M627.8 307.1L767 206"/><path class="soft" d="M617.4 294.3L700.6 219.3"/><path d="M605.7 282.6L761 110.2"/><path class="soft" d="M592.9 272.2L658.7 181.6"/><path d="M579 263.2L665 114.2"/><path class="soft" d="M564.3 255.7L609.8 153.3"/><path d="M548.8 249.7L620.5 29.1"/><path class="soft" d="M532.9 245.5L556.1 135.9"/><path d="M516.5 242.9L534.5 71.8"/><path class="soft" d="M500 242L500 130"/><path d="M483.5 242.9L459.2 12.1"/><path class="soft" d="M467.1 245.5L443.9 135.9"/><path d="M451.2 249.7L398 86.2"/><path class="soft" d="M435.7 255.7L390.2 153.3"/><path d="M421 263.2L305 62.3"/><path class="soft" d="M407.1 272.2L341.3 181.6"/><path d="M394.3 282.6L279.2 154.8"/><path class="soft" d="M382.6 294.3L299.4 219.3"/><path d="M372.2 307.1L184.5 170.8"/><path class="soft" d="M363.2 321L266.2 265"/><path d="M355.7 335.7L198.5 265.8"/><path class="soft" d="M349.7 351.2L243.2 316.6"/><path d="M345.5 367.1L118.5 318.9"/><path class="soft" d="M342.9 383.5L231.5 371.8"/></svg>
   <h2 class="section-label">Get Started</h2>
   <p class="lede">Ready to talk? It always starts the same way: a free 20-minute call about your pipeline.</p>
   <div class="btn-row" style="margin-top: 0;">
     <a href="mailto:hello@newmonday.biz?subject=Book%20a%2020-minute%20call" class="btn btn-dark">Book a 20-Minute Call</a>
     <a href="mailto:hello@newmonday.biz" class="btn btn-outline">hello@newmonday.biz</a>
   </div>
+</div>
 </section>
 
 <footer>
